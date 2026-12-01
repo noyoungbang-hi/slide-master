@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>집책 가이드 — 1. 베테랑의 머릿속을 꺼냈습니다</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* 폰트: 같은 폴더의 fonts/ 를 먼저 쓰고, 없으면 Google Fonts(인터넷 필요)에서 불러옵니다. */
+@font-face { font-family:'Noto Sans KR'; font-weight:400; font-display:swap; src:url('fonts/NotoSansKR-Regular.ttf') format('truetype'), url('https://fonts.gstatic.com/s/notosanskr/v40/PbyxFmXiEBPT4ITbgNA5Cgms3VYcOA-vvnIzzuoyeLQ.ttf') format('truetype'); }
+@font-face { font-family:'Noto Sans KR'; font-weight:500; font-display:swap; src:url('fonts/NotoSansKR-Medium.ttf') format('truetype'), url('https://fonts.gstatic.com/s/notosanskr/v40/PbyxFmXiEBPT4ITbgNA5Cgms3VYcOA-vvnIzztgyeLQ.ttf') format('truetype'); }
+@font-face { font-family:'Noto Sans KR'; font-weight:700; font-display:swap; src:url('fonts/NotoSansKR-Bold.ttf') format('truetype'), url('https://fonts.gstatic.com/s/notosanskr/v40/PbyxFmXiEBPT4ITbgNA5Cgms3VYcOA-vvnIzzg01eLQ.ttf') format('truetype'); }
+@font-face { font-family:'Noto Sans KR'; font-weight:900; font-display:swap; src:url('fonts/NotoSansKR-Black.ttf') format('truetype'), url('https://fonts.gstatic.com/s/notosanskr/v40/PbyxFmXiEBPT4ITbgNA5Cgms3VYcOA-vvnIzzkM1eLQ.ttf') format('truetype'); }
+
+:root {
+  --navy:#003975; --green:#4DB848; --ink:#141450; --muted:#5B6478; --line:#D9E0EA; --soft:#F3F6FA;
+  --stage-bg:#0B1426; --font:'Noto Sans KR','Malgun Gothic',sans-serif;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:100%; height:100%; overflow:hidden; background:var(--stage-bg); }
+.deck-viewport { position:fixed; inset:0; overflow:hidden; }
+.deck-stage { position:absolute; left:0; top:0; width:1920px; height:1080px; transform-origin:0 0; }
+.slide { position:absolute; inset:0; background:#fff; font-family:var(--font); color:var(--ink); overflow:hidden; }
+
+.accent { position:absolute; left:120px; top:84px; width:96px; height:10px; background:var(--green); }
+.kicker { position:absolute; left:120px; top:112px; font-size:30px; font-weight:700; color:var(--green); letter-spacing:.02em; }
+h1 { position:absolute; left:120px; top:158px; font-size:112px; font-weight:900; letter-spacing:-.03em; line-height:1.1; color:var(--ink); }
+.sub { position:absolute; left:124px; top:296px; font-size:44px; font-weight:500; color:var(--muted); }
+.sub b { color:var(--navy); font-weight:900; }
+.sub .eq { color:var(--green); font-weight:900; padding:0 10px; }
+.sub em { font-style:normal; color:var(--ink); font-weight:700; }
+.cap { position:absolute; left:0; right:0; bottom:58px; text-align:center; font-size:54px; font-weight:900; color:var(--ink); letter-spacing:-.02em; }
+.cap span { color:var(--green); }
+svg.vis { position:absolute; left:0; top:0; width:1920px; height:1080px; font-family:var(--font); }
+
+/* 움직임: 머릿속 선이 그려지고, 오른쪽 평면도가 한 칸씩 정렬됩니다 */
+@keyframes draw { from { stroke-dashoffset:var(--len,900); } to { stroke-dashoffset:0; } }
+@keyframes fade { from { opacity:0; } to { opacity:1; } }
+@keyframes pop { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
+.tl { stroke-dasharray:900; animation:draw 1.8s ease-out both; animation-delay:calc(var(--i)*.07s + .3s); }
+.tg { animation:fade .5s ease-out both; animation-delay:calc(var(--i)*.1s + 1.2s); }
+.arrow { animation:fade .6s ease-out 2.0s both; }
+.frame { animation:fade .6s ease-out 2.2s both; }
+.bk { animation:pop .45s ease-out both; animation-delay:calc(var(--i)*.06s + 2.5s); }
+@media (prefers-reduced-motion: reduce) { .tl,.tg,.arrow,.frame,.bk { animation:none; } }
+</style>
+</head>
+<body>
+<div class="deck-viewport"><div class="deck-stage" id="stage">
+<section class="slide">
+  <div class="accent"></div>
+  <div class="kicker">집책 가이드</div>
+  <h1>베테랑의 머릿속을 꺼냈습니다</h1>
+  <p class="sub"><b>집책 가이드</b><span class="eq">=</span>서가를 <em>데이터</em>로 만든 첫 번째 물류 도구</p>
+
+  <svg class="vis" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <clipPath id="headclip"><path d="M92 548 L108 430 C34 392 14 262 74 164 C132 58 296 22 388 88 C440 126 452 186 458 228 L498 306 C503 318 497 326 484 328 L470 332 C474 346 476 354 470 364 C474 376 466 392 452 398 C446 414 432 430 410 436 L346 446 L336 548 Z"/></clipPath>
+      <marker id="ah" markerUnits="userSpaceOnUse" markerWidth="34" markerHeight="34" refX="22" refY="17" orient="auto"><path d="M0 0 L34 17 L0 34 Z" fill="#4DB848"/></marker>
+    </defs>
+    <!-- 왼쪽: 사람 옆얼굴 + 머릿속에 뒤엉킨 서가 선 -->
+    <g transform="translate(190 372) scale(0.9)">
+      <path d="M92 548 L108 430 C34 392 14 262 74 164 C132 58 296 22 388 88 C440 126 452 186 458 228 L498 306 C503 318 497 326 484 328 L470 332 C474 346 476 354 470 364 C474 376 466 392 452 398 C446 414 432 430 410 436 L346 446 L336 548 Z" fill="#141450"/>
+      <g clip-path="url(#headclip)">
+        <path class="tl" style="--i:0" d="M197 134 C321 103 278 197 101 242" stroke="#9FB4D6" stroke-width="2.5" fill="none" stroke-linecap="round"/><path class="tl" style="--i:1" d="M102 216 C106 109 237 345 126 151" stroke="#9FB4D6" stroke-width="2.5" fill="none" stroke-linecap="round"/><path class="tl" style="--i:2" d="M297 365 C294 207 441 95 398 173" stroke="#C9D6EC" stroke-width="2.5" fill="none" stroke-linecap="round"/><path class="tl" style="--i:3" d="M138 124 C194 341 147 266 316 199" stroke="#4DB848" stroke-width="3.5" fill="none" stroke-linecap="round"/><path class="tl" style="--i:4" d="M271 108 C102 146 332 217 196 267" stroke="#9FB4D6" stroke-width="2.5" fill="none" stroke-linecap="round"/><path class="tl" style="--i:5" d="M240 177 C374 304 170 264 274 360" stroke="#C9D6EC" stroke-width="2.5" fill="none" stroke-linecap="round"/><path class="tl" style="--i:6" d="M331 174 C443 118 235 322 136 236" stroke="#9FB4D6" stroke-width="2.5" fill="none" stroke-linecap="round"/><path class="tl" style="--i:7" d="M103 284 C363 263 404 180 337 270" stroke="#9FB4D6" stroke-width="2.5" fill="none" stroke-linecap="round"/><path class="tl" style="--i:8" d="M281 222 C391 382 255 293 102 304" stroke="#C9D6EC" stroke-width="2.5" fill="none" stroke-linecap="round"/><path class="tl" style="--i:9" d="M304 378 C384 171 223 294 88 228" stroke="#4DB848" stroke-width="3.5" fill="none" stroke-linecap="round"/><path class="tl" style="--i:10" d="M145 124 C102 326 128 159 225 359" stroke="#9FB4D6" stroke-width="2.5" fill="none" stroke-linecap="round"/><path class="tl" style="--i:11" d="M117 220 C283 363 383 356 183 213" stroke="#C9D6EC" stroke-width="2.5" fill="none" stroke-linecap="round"/><path class="tl" style="--i:12" d="M208 346 C434 128 145 154 166 235" stroke="#9FB4D6" stroke-width="2.5" fill="none" stroke-linecap="round"/><path class="tl" style="--i:13" d="M284 166 C82 214 217 261 433 301" stroke="#9FB4D6" stroke-width="2.5" fill="none" stroke-linecap="round"/><path class="tl" style="--i:14" d="M260 269 C330 97 413 330 404 335" stroke="#C9D6EC" stroke-width="2.5" fill="none" stroke-linecap="round"/><path class="tl" style="--i:15" d="M219 206 C118 283 103 102 157 132" stroke="#4DB848" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      </g>
+      <g class="tg" style="--i:0" transform="translate(150 150) rotate(-14)"><rect x="-30" y="-18" width="59" height="36" rx="9" fill="#FFFFFF"/><text x="0" y="8" text-anchor="middle" font-size="22" font-weight="700" fill="#141450">553</text></g><g class="tg" style="--i:1" transform="translate(300 120) rotate(10)"><rect x="-30" y="-18" width="59" height="36" rx="9" fill="#FFFFFF"/><text x="0" y="8" text-anchor="middle" font-size="22" font-weight="700" fill="#141450">361</text></g><g class="tg" style="--i:2" transform="translate(230 235) rotate(-6)"><rect x="-30" y="-18" width="59" height="36" rx="9" fill="#4DB848"/><text x="0" y="8" text-anchor="middle" font-size="22" font-weight="700" fill="#FFFFFF">380</text></g><g class="tg" style="--i:3" transform="translate(120 300) rotate(12)"><rect x="-30" y="-18" width="59" height="36" rx="9" fill="#FFFFFF"/><text x="0" y="8" text-anchor="middle" font-size="22" font-weight="700" fill="#141450">101</text></g><g class="tg" style="--i:4" transform="translate(340 270) rotate(-12)"><rect x="-30" y="-18" width="59" height="36" rx="9" fill="#FFFFFF"/><text x="0" y="8" text-anchor="middle" font-size="22" font-weight="700" fill="#141450">217</text></g><g class="tg" style="--i:5" transform="translate(260 340) rotate(8)"><rect x="-22" y="-18" width="44" height="36" rx="9" fill="#4DB848"/><text x="0" y="8" text-anchor="middle" font-size="22" font-weight="700" fill="#FFFFFF">94</text></g><g class="tg" style="--i:6" transform="translate(190 70) rotate(-8)"><rect x="-30" y="-18" width="59" height="36" rx="9" fill="#FFFFFF"/><text x="0" y="8" text-anchor="middle" font-size="22" font-weight="700" fill="#141450">428</text></g><g class="tg" style="--i:7" transform="translate(385 190) rotate(15)"><rect x="-22" y="-18" width="44" height="36" rx="9" fill="#FFFFFF"/><text x="0" y="8" text-anchor="middle" font-size="22" font-weight="700" fill="#141450">12</text></g><g class="tg" style="--i:8" transform="translate(100 205) rotate(-4)"><rect x="-30" y="-18" width="59" height="36" rx="9" fill="#FFFFFF"/><text x="0" y="8" text-anchor="middle" font-size="22" font-weight="700" fill="#141450">705</text></g>
+    </g>
+    <text x="440" y="935" text-anchor="middle" font-size="32" font-weight="700" fill="#5B6478">머릿속에만 있던 지도</text>
+
+    <!-- 가운데: 화살표 -->
+    <g class="arrow">
+      <line x1="790" y1="640" x2="1090" y2="640" stroke="#4DB848" stroke-width="12" stroke-linecap="round" marker-end="url(#ah)"/>
+      <text x="940" y="596" text-anchor="middle" font-size="34" font-weight="900" fill="#4DB848">데이터화</text>
+    </g>
+
+    <!-- 오른쪽: 반듯한 평면도 격자 -->
+    <g transform="translate(1130 390)">
+      <g class="frame">
+        <rect x="0" y="0" width="660" height="510" rx="18" fill="#F3F6FA" stroke="#D9E0EA" stroke-width="3"/>
+        <rect x="16" y="20" width="150" height="48" rx="10" fill="#003975"/>
+        <text x="91" y="53" text-anchor="middle" font-size="26" font-weight="700" fill="#fff">2층 평면도</text>
+      </g>
+      <g class="bk" style="--i:0"><rect x="16" y="88" width="130" height="50" rx="6" fill="#DCE4F2" stroke="#003975" stroke-width="2"/><text x="81" y="121" text-anchor="middle" font-size="22" font-weight="700" fill="#003975">101</text></g><g class="bk" style="--i:1"><rect x="182" y="88" width="130" height="50" rx="6" fill="#DCE4F2" stroke="#003975" stroke-width="2"/><text x="247" y="121" text-anchor="middle" font-size="22" font-weight="700" fill="#003975">102</text></g><g class="bk" style="--i:2"><rect x="348" y="88" width="130" height="50" rx="6" fill="#DCE4F2" stroke="#003975" stroke-width="2"/><text x="413" y="121" text-anchor="middle" font-size="22" font-weight="700" fill="#003975">103</text></g><g class="bk" style="--i:3"><rect x="514" y="88" width="130" height="50" rx="6" fill="#DCE4F2" stroke="#003975" stroke-width="2"/><text x="579" y="121" text-anchor="middle" font-size="22" font-weight="700" fill="#003975">104</text></g><g class="bk" style="--i:4"><rect x="16" y="174" width="130" height="50" rx="6" fill="#DCE4F2" stroke="#003975" stroke-width="2"/><text x="81" y="207" text-anchor="middle" font-size="22" font-weight="700" fill="#003975">105</text></g><g class="bk" style="--i:5"><rect x="182" y="174" width="130" height="50" rx="6" fill="#DCE4F2" stroke="#003975" stroke-width="2"/><text x="247" y="207" text-anchor="middle" font-size="22" font-weight="700" fill="#003975">106</text></g><g class="bk" style="--i:6"><rect x="348" y="174" width="130" height="50" rx="6" fill="#DCE4F2" stroke="#003975" stroke-width="2"/><text x="413" y="207" text-anchor="middle" font-size="22" font-weight="700" fill="#003975">107</text></g><g class="bk" style="--i:7"><rect x="514" y="174" width="130" height="50" rx="6" fill="#DCE4F2" stroke="#003975" stroke-width="2"/><text x="579" y="207" text-anchor="middle" font-size="22" font-weight="700" fill="#003975">108</text></g><g class="bk" style="--i:8"><rect x="16" y="260" width="130" height="50" rx="6" fill="#DCE4F2" stroke="#003975" stroke-width="2"/><text x="81" y="293" text-anchor="middle" font-size="22" font-weight="700" fill="#003975">109</text></g><g class="bk" style="--i:9"><rect x="182" y="260" width="130" height="50" rx="6" fill="#DCE4F2" stroke="#003975" stroke-width="2"/><text x="247" y="293" text-anchor="middle" font-size="22" font-weight="700" fill="#003975">110</text></g><g class="bk" style="--i:10"><rect x="348" y="260" width="130" height="50" rx="6" fill="#DCE4F2" stroke="#003975" stroke-width="2"/><text x="413" y="293" text-anchor="middle" font-size="22" font-weight="700" fill="#003975">111</text></g><g class="bk" style="--i:11"><rect x="514" y="260" width="130" height="50" rx="6" fill="#DCE4F2" stroke="#003975" stroke-width="2"/><text x="579" y="293" text-anchor="middle" font-size="22" font-weight="700" fill="#003975">112</text></g><g class="bk" style="--i:12"><rect x="16" y="346" width="130" height="50" rx="6" fill="#DCE4F2" stroke="#003975" stroke-width="2"/><text x="81" y="379" text-anchor="middle" font-size="22" font-weight="700" fill="#003975">113</text></g><g class="bk" style="--i:13"><rect x="182" y="346" width="130" height="50" rx="6" fill="#DCE4F2" stroke="#003975" stroke-width="2"/><text x="247" y="379" text-anchor="middle" font-size="22" font-weight="700" fill="#003975">114</text></g><g class="bk" style="--i:14"><rect x="348" y="346" width="130" height="50" rx="6" fill="#DCE4F2" stroke="#003975" stroke-width="2"/><text x="413" y="379" text-anchor="middle" font-size="22" font-weight="700" fill="#003975">115</text></g><g class="bk" style="--i:15"><rect x="514" y="346" width="130" height="50" rx="6" fill="#DCE4F2" stroke="#003975" stroke-width="2"/><text x="579" y="379" text-anchor="middle" font-size="22" font-weight="700" fill="#003975">116</text></g><g class="bk" style="--i:16"><rect x="16" y="432" width="130" height="50" rx="6" fill="#DCE4F2" stroke="#003975" stroke-width="2"/><text x="81" y="465" text-anchor="middle" font-size="22" font-weight="700" fill="#003975">117</text></g><g class="bk" style="--i:17"><rect x="182" y="432" width="130" height="50" rx="6" fill="#DCE4F2" stroke="#003975" stroke-width="2"/><text x="247" y="465" text-anchor="middle" font-size="22" font-weight="700" fill="#003975">118</text></g><g class="bk" style="--i:18"><rect x="348" y="432" width="130" height="50" rx="6" fill="#DCE4F2" stroke="#003975" stroke-width="2"/><text x="413" y="465" text-anchor="middle" font-size="22" font-weight="700" fill="#003975">119</text></g><g class="bk" style="--i:19"><rect x="514" y="432" width="130" height="50" rx="6" fill="#DCE4F2" stroke="#003975" stroke-width="2"/><text x="579" y="465" text-anchor="middle" font-size="22" font-weight="700" fill="#003975">120</text></g>
+    </g>
+    <text x="1460" y="935" text-anchor="middle" font-size="32" font-weight="700" fill="#5B6478">누구나 보는 하나의 지도</text>
+  </svg>
+
+  <div class="cap">감으로 찾던 길을, <span>누구나 보는 지도</span>로.</div>
+</section>
+</div></div>
+<script>
+(function(){
+  var stage=document.getElementById('stage');
+  function fit(){
+    var s=Math.min(innerWidth/1920, innerHeight/1080);
+    stage.style.transform='translate('+((innerWidth-1920*s)/2)+'px,'+((innerHeight-1080*s)/2)+'px) scale('+s+')';
+  }
+  addEventListener('resize',fit); fit();
+})();
+</script>
+</body>
+</html>
