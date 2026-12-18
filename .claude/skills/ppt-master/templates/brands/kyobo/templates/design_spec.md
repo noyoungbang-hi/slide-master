@@ -10,8 +10,8 @@ primary_color: "#003975"
 
 > Identity-only preset. No SVG page roster — pages are composed freely under these constraints.
 > Extracted 2026-11-09 from the internal template "2027년 유통지원단 운영방향" (theme `Kyobo`) and the
-> KYOBO design system built from it. Fixed report pages live in the companion deck workspace
-> `templates/decks/kyobo_report/`.
+> KYOBO design system built from it. For fixed-standard python-pptx report decks, use the separate
+> `/kyobo-design` skill (`.claude/skills/kyobo-design/`).
 
 ## I. Brand Overview
 
